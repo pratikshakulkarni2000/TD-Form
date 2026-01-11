@@ -1,0 +1,136 @@
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-6 offset-md-3 my-2">
+      <div class="card p-3">
+        <form #signUpForm="ngForm" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="userName">UserName</label>
+            <input type="text"
+            ngModel
+            #userName="ngModel"
+            name="userName"
+            required
+            minlength="5"
+            pattern="[A-Za-z]+"
+            class="form-control">
+
+            <strong class="text-danger" *ngIf="userName.touched && userName.hasError('required')">
+              UserNAme is required field !!!
+            </strong>
+
+            <ng-container *ngIf="userName.dirty">
+              <strong class="text-danger" *ngIf="userName.hasError('minlength')">
+                minlength should be {{userName.errors?.['minlength'].requiredLength}} & actuallength  is 
+                {{userName.errors?.['minlength'].actualLength}}
+              </strong>
+
+              <strong class="text-danger" *ngIf="userName.hasError('pattern')">
+                only letters are allowed nor space!!!
+              </strong>
+
+            </ng-container>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+            ngModel
+            #email="ngModel"
+            name="email"
+            required
+            pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
+            type="text" class="form-control">
+            <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+              Email is an required field !!!
+            </strong>
+
+            <strong class="text-danger" *ngIf="email.touched && email.hasError('pattern')">
+              Pleaase enter valid email_id !!!!
+            </strong>
+
+          </div>
+
+
+          <div class="form-group">
+            <label for="secretQuestion">SecretQuestion</label>
+            <select
+            ngModel
+            #secretQuestion="ngModel"
+            name="secretQuestion"
+            required
+            type="text" class="form-control">
+              <option value="FavBooK">FavBook</option>
+              <option value="FavSports">FavSports</option>
+            </select>
+
+            <strong class="text-danger" *ngIf="secretQuestion.touched && secretQuestion.hasError('required')">
+              SecretQuestion is an required field !!!
+            </strong>
+          </div>
+
+          <div class="form-group">
+            <label for="answer">Answer</label>
+            <input name="answer" 
+            type="text"
+            id="answer"
+            ngModel
+            #answer="ngModel"
+            required
+            class="form-control"
+            >
+            
+            <strong class="text-danger" *ngIf="answer.touched && answer.hasError('required')">
+              Answer should be required !!!
+            </strong>
+          </div>
+
+          <div class="form-group">
+            <label for="isSubscribed">
+              <input type="checkbox"
+              ngModel
+              #isSubscribed="ngModel"
+              name='isSubscribed'
+              >
+            </label>
+            subscribe for mails
+          </div>
+
+          <div class="form-group">
+            <label for="mocPhone">
+              <input type="radio"
+              value="phone"
+              ngModel
+              #mocPhone="ngModel"
+              name="mocontact"
+              >Phone
+            </label>
+
+            <label for="mocEmail">
+              <input type="radio"
+              value="email"
+              ngModel
+              #mocEmail="ngModel"
+              name="mocontact"
+              >Email
+            </label>
+          </div>
+
+          <button [disabled]="signUpForm.invalid" class="btn btn-warning" type="submit">Sign Up</button>
+
+          <button (click)="onPatch()" class="btn btn-dark ml-3" type="button">Edit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+ 
